@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>CV Analiz Platformu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Jinja yok → düz relative path -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>CV Yükle ve Analiz Et</h1>
+
+    <div class="controls">
+      <input type="file" id="cvFile" accept="application/pdf,.txt" />
+      <label class="checkbox">
+        <input type="checkbox" id="strictMode" />
+        <span>Strict Mode</span>
+      </label>
+      <button id="uploadBtn" type="button">Yükle</button>
+    </div>
+
+    <div id="alert" class="alert hidden"></div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Profil Önizleme</h2>
+        <button id="toggleFullBtn" class="btn-sm" disabled>Tamamını göster</button>
+      </div>
+      <pre id="profilePreview" class="pre"></pre>
+      <pre id="fullText" class="pre hidden"></pre>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Bölüm Denetimi</h2>
+      </div>
+      <div id="sectionsGrid" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Tarih Boşlukları (3+ ay)</h2>
+      </div>
+      <ul id="gapsList" class="list"></ul>
+    </section>
+  </div>
+
+  <!-- Jinja yok → düz relative path -->
+  <script src="script.js"></script>
+</body>
+</html>

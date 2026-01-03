@@ -1,0 +1,238 @@
+/* ===============================
+   CV Analiz Platformu – style.css
+   modern, temiz, responsive
+   =============================== */
+
+:root{
+  /* Tema */
+  --bg:        #f6f7fb;
+  --panel:     #ffffff;
+  --fg:        #0f172a;
+  --muted:     #6b7280;
+  --border:    #e5e7eb;
+
+  --brand:     #3b82f6;
+  --brand-2:   #2563eb;
+
+  --ok:        #16a34a;
+  --ok-weak:   #ecfdf5;
+  --ok-border: #86efac;
+
+  --warn:        #f59e0b;
+  --warn-weak:   #fff7ed;
+  --warn-border: #fed7aa;
+
+  --err:        #ef4444;
+  --err-weak:   #fef2f2;
+  --err-border: #fecaca;
+
+  --ring:      0 0 0 3px rgba(59,130,246,0.25);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 6px 24px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0; padding:0;
+  background:var(--bg);
+  color:var(--fg);
+  font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+h1{font-size:28px;margin:24px 0 12px; letter-spacing:.2px}
+h2{font-size:18px;margin:0; font-weight:600}
+
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:24px 16px 60px;
+}
+
+/* ========== Üst Kontroller ========== */
+.controls{
+  display:flex; align-items:center; gap:12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  box-shadow:var(--shadow-sm);
+}
+
+input[type="file"]{
+  font:inherit;
+}
+.checkbox{display:flex;align-items:center;gap:8px;color:var(--muted); user-select:none}
+
+button{
+  background:var(--brand);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:10px 14px;
+  cursor:pointer;
+  transition:transform .05s ease, background .15s ease, box-shadow .15s ease, opacity .15s ease;
+  box-shadow:var(--shadow-sm);
+}
+button:hover{ background:var(--brand-2) }
+button:active{ transform:translateY(1px) }
+button:focus-visible{ outline:none; box-shadow:var(--ring) }
+button:disabled{ opacity:.6; cursor:not-allowed }
+
+.btn-sm{ padding:6px 10px; font-size:12px }
+
+/* ========== Kartlar ========== */
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  margin:14px 0;
+  box-shadow:var(--shadow-sm);
+}
+.card-head{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:10px;
+}
+
+/* Metin alanları */
+.pre{
+  white-space:pre-wrap;
+  background:#fcfcfd;
+  border:1px dashed var(--border);
+  border-radius:10px;
+  padding:12px;
+  margin:0;
+  color:#0b1222;
+}
+
+/* Grid ve kutular */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+@media (max-width:900px){ .grid{ grid-template-columns:repeat(2,1fr) } }
+@media (max-width:640px){ .grid{ grid-template-columns:1fr } }
+
+.box{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  background:#fff;
+  display:flex; flex-direction:column; gap:6px;
+  min-height:150px;
+  box-shadow:var(--shadow-sm);
+}
+.box h3{
+  font-size:15px; margin:0 0 4px; font-weight:600;
+  display:flex; align-items:center; gap:6px;
+}
+
+.badge{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11px;
+  border:1px solid var(--border);
+  line-height:1.6;
+}
+.badge.ok{ background:var(--ok-weak); color:var(--ok); border-color:var(--ok-border) }
+.badge.miss{ background:var(--warn-weak); color:var(--warn); border-color:var(--warn-border) }
+
+.meta{ color:var(--muted); font-size:12.5px }
+
+/* Eksik kartlar için mini öneriler */
+.mini-sugg{ margin-top:6px; color:var(--muted); font-size:13px; padding-left:18px }
+.mini-sugg li{ list-style:disc; margin:2px 0 }
+
+/* Tarih boşlukları listesi */
+.list{ margin:0; padding:0; list-style:none }
+.list li{
+  display:flex; align-items:center; gap:10px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  margin:6px 0;
+  background:#fcfcfd;
+}
+.list .pill{
+  font-size:12px;
+  color:#fff;
+  background:var(--brand);
+  padding:2px 10px;
+  border-radius:999px;
+}
+
+/* Uyarılar */
+.alert{
+  border-radius:12px;
+  padding:10px 12px;
+  margin:12px 0;
+  border:1px solid transparent;
+  box-shadow:var(--shadow-sm);
+}
+.alert.err{ background:var(--err-weak); border-color:var(--err-border); color:#991b1b }
+.alert.ok{  background:#f0fdf4;     border-color:#bbf7d0;   color:#166534 }
+
+/* Utilities */
+.hidden{ display:none }
+
+/* Küçük görsel iyileştirmeler */
+.card:hover, .box:hover{
+  box-shadow:var(--shadow-md);
+  transition:box-shadow .18s ease;
+}
+
+/* Toggle butonu sağa yaslı görünüm için (küçük cihazlarda alt satıra inmesin) */
+.card-head .btn-sm{
+  margin-left:auto;
+}
+
+/* File input tarayıcıya göre daha okunur olsun */
+input[type="file"]::-webkit-file-upload-button{
+  background:#eef2ff; border:1px solid var(--border); border-radius:8px; padding:8px 10px; cursor:pointer; margin-right:8px;
+}
+input[type="file"]::file-selector-button{
+  background:#eef2ff; border:1px solid var(--border); border-radius:8px; padding:8px 10px; cursor:pointer; margin-right:8px;
+}
+/* ===== Auth bar & modal ===== */
+.auth-bar{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px; margin-bottom:10px;
+}
+.auth-bar .muted{ color:var(--muted); font-size:13px }
+.auth-bar .danger{ background:var(--err) }
+
+.auth-modal{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(15,23,42,.45); z-index:50;
+}
+.auth-modal.hidden{ display:none }
+.auth-dialog{
+  width:min(520px, 92vw); background:#fff; border:1px solid var(--border);
+  border-radius:14px; box-shadow:var(--shadow-md); padding:14px;
+}
+.auth-tabs{ display:flex; align-items:center; gap:8px; margin-bottom:10px; position:relative }
+.auth-tabs .tab{
+  background:#eef2ff; border:1px solid var(--border); border-radius:999px;
+  padding:6px 10px; font-size:13px; cursor:pointer;
+}
+.auth-tabs .tab.active{ background:var(--brand); color:#fff; border-color:transparent }
+.auth-tabs .x{ position:absolute; right:2px; top:2px; background:transparent; border:none; font-size:18px; cursor:pointer }
+
+.form-grid{ display:grid; grid-template-columns:1fr; gap:10px }
+.form-grid label{ display:grid; gap:6px; font-size:13px }
+.form-grid input{
+  padding:10px 12px; border:1px solid var(--border); border-radius:10px;
+}
+
+.uploads-list{ display:flex; flex-direction:column; gap:8px }
+.upload-row{
+  display:flex; align-items:center; justify-content:space-between;
+  border:1px solid var(--border); border-radius:10px; padding:10px 12px; background:#fff;
+}
+.upload-row .name{ font-weight:600 }
+.upload-row .meta{ color:var(--muted); font-size:12px }
+

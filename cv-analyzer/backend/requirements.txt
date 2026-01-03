@@ -1,0 +1,8 @@
+Flask
+flask-cors
+PyMuPDF
+pdfminer.six
+Flask-SQLAlchemy
+Flask-Login
+SQLAlchemy==2.0.32
+

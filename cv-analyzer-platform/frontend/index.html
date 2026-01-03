@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Akıllı CV Analiz Platformu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>📄 Akıllı CV Analiz ve Öneri Platformu</h1>
+
+  <!-- Form submit JS ile yönetilecek -->
+  <form id="cvUploadForm" enctype="multipart/form-data">
+    <label for="cvFile">CV Dosyanızı Yükleyin (PDF):</label><br><br>
+    <input type="file" id="cvFile" name="cvFile" accept=".pdf" required /><br><br>
+    <button type="submit">Yükle ve Analiz Et</button>
+  </form>
+
+  <!-- Sonuçlar burada gösterilecek -->
+  <div id="result" style="margin-top: 20px;"></div>
+
+  <!-- Script en sonda çağrılıyor -->
+  <script src="script.js"></script>
+</body>
+</html>
